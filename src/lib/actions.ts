@@ -116,6 +116,7 @@ export const ACTIONS = {
   table: A({ id: "table", label: t("Taula"), icon: "table", doc: true, run: ins("taula") }),
   shape: A({ id: "shape", label: t("Forma"), icon: "shapes", doc: true, run: ins("forma") }),
   diagram: A({ id: "diagram", label: t("Diagrama"), icon: "diagram", doc: true, run: ins("diagram") }),
+  chart: A({ id: "chart", label: t("Gràfic"), icon: "chart", doc: true, run: ins("chart") }),
   math: A({ id: "math", label: t("Equació"), icon: "math", doc: true, run: ins("math") }),
   columns: A({ id: "columns", label: t("Columnes"), icon: "columns", doc: true, run: ins("cols") }),
   signature: A({ id: "signature", label: t("Signatura"), icon: "signature", doc: true, run: ins("sig") }),

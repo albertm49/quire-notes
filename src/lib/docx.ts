@@ -4,7 +4,8 @@
 // notes al peu (de debò, de Word), l'índex (un camp de Word amb els nostres números de pàgina, que
 // Word actualitza en obrir-lo) i la bibliografia.
 import { asKind, capRef, capWord, captionEntries, captionNumbers } from "../editor/caption";
-import { diagramPng } from "./diagram";
+import { diagramPng, svgPng } from "./diagram";
+import { isChartLang, renderChart } from "./chart";
 import { isDiagramLang } from "../editor/diagramBlock";
 import { equationNumbers, mathml } from "../editor/math";
 import { mathmlToOmml } from "./omml";
@@ -141,6 +142,17 @@ export async function buildDocx(input: DocxInput): Promise<string> {
     if (n.type.name === "codeBlock" && isDiagramLang(n.attrs.language)) dcodes.push(n.textContent);
   });
   await Promise.all([...new Set(dcodes)].map(async (c) => diagrams.set(c, await diagramPng(c, box.contentW).catch(() => null))));
+  // Gràfics de dades: el mateix SVG que es veu, passat a imatge.
+  const ccodes: string[] = [];
+  doc.descendants((n) => {
+    if (n.type.name === "codeBlock" && isChartLang(n.attrs.language)) ccodes.push(n.textContent);
+  });
+  await Promise.all(
+    [...new Set(ccodes)].map(async (c) => {
+      const r = renderChart(c);
+      diagrams.set(c, "svg" in r ? await svgPng(r.svg, box.contentW).catch(() => null) : null);
+    }),
+  );
 
   // Equacions: de LaTeX a equacions de Word (OMML), editables a Word.
   const omml = new Map<string, string | null>();

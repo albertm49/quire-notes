@@ -50,8 +50,12 @@ export function renderDiagram(code: string): Promise<{ svg: string } | { error: 
 /** El diagrama com a PNG (per a Word), amb l'amplada en px donada. */
 export async function diagramPng(code: string, maxW: number): Promise<{ data: Uint8Array; type: "png"; w: number; h: number } | null> {
   const r = await renderDiagram(code);
-  if (!("svg" in r)) return null;
-  const doc = new DOMParser().parseFromString(r.svg, "image/svg+xml");
+  return "svg" in r ? svgPng(r.svg, maxW) : null;
+}
+
+/** Un SVG com a PNG sobre blanc (per a Word), amb l'amplada en px donada com a màxim. */
+export async function svgPng(svgText: string, maxW: number): Promise<{ data: Uint8Array; type: "png"; w: number; h: number } | null> {
+  const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
   const svg = doc.documentElement;
   const vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
   const w0 = vb.length === 4 && vb[2] > 0 ? vb[2] : parseFloat(svg.getAttribute("width") || "600");

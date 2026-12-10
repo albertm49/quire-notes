@@ -68,7 +68,7 @@ export async function installAppMenu() {
     });
     const insert = await Submenu.new({
       text: t("Insereix"),
-      items: await build(["image", "table", "shape", "diagram", "math", "-", "columns", "signature", "freeNote", "-", "docLink", "code", "hr", "pageBreak"]),
+      items: await build(["image", "table", "shape", "chart", "diagram", "math", "-", "columns", "signature", "freeNote", "-", "docLink", "code", "hr", "pageBreak"]),
     });
     const format = await Submenu.new({
       text: t("Format"),

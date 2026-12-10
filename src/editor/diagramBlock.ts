@@ -8,6 +8,7 @@ import CodeBlock from "@tiptap/extension-code-block";
 import { Plugin, PluginKey, TextSelection } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import { DIAGRAM_SAMPLES, renderDiagram } from "../lib/diagram";
+import { isChartLang, renderChart } from "../lib/chart";
 import { t } from "../i18n";
 
 export const isDiagramLang = (l: unknown) => typeof l === "string" && /^mermaid$/i.test(l.trim());
@@ -59,9 +60,15 @@ export const DiagramCodeBlock = CodeBlock.extend({
         editor.view.dispatch(editor.state.tr.setSelection(TextSelection.create(editor.state.doc, pos + cur.nodeSize - 1)));
         editor.view.focus();
       };
+      // Un gràfic s'edita amb el diàleg de dades; un diagrama, amb el text.
+      const editChart = () => {
+        const pos = typeof getPos === "function" ? getPos() : null;
+        if (pos != null) window.dispatchEvent(new CustomEvent("inkfold:chart-edit", { detail: { pos } }));
+      };
       view.addEventListener("mousedown", (e) => {
         e.preventDefault();
-        placeCursor();
+        if (isChartLang(cur.attrs.language) && !view.classList.contains("err")) editChart();
+        else placeCursor();
       });
 
       const label = document.createElement("span");
@@ -83,18 +90,48 @@ export const DiagramCodeBlock = CodeBlock.extend({
       help.href = "https://mermaid.js.org/intro/syntax-reference.html";
       help.target = "_blank";
       help.rel = "noopener";
-      bar.append(label, pick, help);
+      const cLabel = document.createElement("span");
+      cLabel.textContent = t("Gràfic");
+      const cEdit = document.createElement("button");
+      cEdit.type = "button";
+      cEdit.className = "cb-btn";
+      cEdit.textContent = t("Edita les dades…");
+      cEdit.addEventListener("mousedown", (e) => e.preventDefault());
+      cEdit.addEventListener("click", editChart);
+      const mm = [label, pick, help];
+      const ch = [cLabel, cEdit];
+      bar.append(...mm, ...ch);
 
       let timer: number | undefined;
       let seq = 0;
       const draw = () => {
-        const diagram = isDiagramLang(cur.attrs.language);
+        const chart = isChartLang(cur.attrs.language);
+        const diagram = chart || isDiagramLang(cur.attrs.language);
         dom.classList.toggle("is-diagram", diagram);
+        dom.classList.toggle("is-chart", chart);
+        for (const el of mm) el.hidden = chart;
+        for (const el of ch) el.hidden = !chart;
         if (!diagram) {
           view.replaceChildren();
           return;
         }
         clearTimeout(timer);
+        if (chart) {
+          ++seq;
+          const r = renderChart(cur.textContent);
+          if ("svg" in r) {
+            view.innerHTML = r.svg;
+            view.classList.remove("err");
+            view.title = t("Clica per editar les dades");
+          } else {
+            view.textContent = t("El gràfic té un error: {e}", { e: r.error });
+            view.classList.add("err");
+            view.title = "";
+          }
+          window.dispatchEvent(new Event("inkfold:media-loaded"));
+          return;
+        }
+        view.title = "";
         const mine = ++seq;
         timer = window.setTimeout(async () => {
           const r = await renderDiagram(cur.textContent);

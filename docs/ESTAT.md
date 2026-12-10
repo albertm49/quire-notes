@@ -1,4 +1,13 @@
-# Quire Notes · On som (actualitzat el 04/12/2026)
+# Quire Notes · On som (actualitzat el 10/12/2026)
+
+## 10/12/2026: gràfics a partir de dades
+- **Gràfics** (`src/lib/chart.ts`, `src/components/ChartDialog.tsx`): barres, barres horitzontals, línies, sectors i anell. Al fitxer és un bloc ` ```chart ` amb `type:`, `title:`, `x:`, `y:` i una taula (tabuladors, `;` o `,`; la primera columna són les categories i cada columna següent és una sèrie). Accepta «3,5», «1.234,5» i «40 %». Una capçalera d'anys («Mes, 2025, 2026») es reconeix com a capçalera.
+- L'SVG el fa el codi propi, sense biblioteques. És sempre sobre blanc perquè és una figura del full. La paleta categòrica està validada per al daltonisme i té un ordre fix, de 8 colors com a màxim. Els sectors de més s'ajunten a «Altres».
+- **Diàleg:** tipus, títol, nom de l'eix, una graella editable (Intro passa a la fila següent; s'hi pot enganxar una taula d'Excel, Numbers o Sheets) i la vista prèvia en directe. Clicar el gràfic al document l'obre.
+- **On es troba:** Insereix → Gràfic (a la cinta, al menú, al «+», a «/gràfic» i a ⌘K). Si el cursor és dins d'una taula, el gràfic nou en surt omplert i es posa a sota.
+- **Exportació:** al PDF va com a SVG; a Word, com a PNG (`svgPng` a `diagram.ts`, compartit amb Mermaid). El bloc reaprofita la vista dels diagrames (`diagramBlock.ts`, classe `is-chart`).
+- **Provat** al banc: els cinc tipus, el diàleg, el gràfic a partir d'una taula i l'exportació a Word. **Falta** provar-ho a l'app real.
+
 
 ## 04/12/2026 (tarda): tot a la vista, equacions i cercador d'articles
 

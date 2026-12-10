@@ -1,6 +1,7 @@
 import { checkForUpdate } from "./lib/update";
 import { XrefDialog } from "./components/XrefDialog";
 import { MathDialog } from "./components/MathDialog";
+import { ChartDialog } from "./components/ChartDialog";
 import { FontsDialog } from "./components/FontsDialog";
 import { TagsPane } from "./components/TagsPane";
 import { DiaryPane, openDiaryDay } from "./components/DiaryPane";
@@ -152,6 +153,11 @@ export default function App() {
     const h = (e: Event) => useStore.setState({ mathEdit: { pos: (e as CustomEvent<{ pos: number }>).detail.pos, display: true } });
     window.addEventListener("inkfold:math-edit", h);
     return () => window.removeEventListener("inkfold:math-edit", h);
+  }, []);
+  useEffect(() => {
+    const h = (e: Event) => useStore.setState({ chartEdit: { pos: (e as CustomEvent<{ pos: number }>).detail.pos } });
+    window.addEventListener("inkfold:chart-edit", h);
+    return () => window.removeEventListener("inkfold:chart-edit", h);
   }, []);
 
   useEffect(() => {
@@ -335,6 +341,7 @@ export default function App() {
       {s.driveOpen && <DriveDialog onClose={() => useStore.setState({ driveOpen: false })} />}
       {s.aiImage && <AiImageDialog src={s.aiImage.src} onApply={s.aiImage.apply} onClose={() => useStore.setState({ aiImage: null })} />}
       {s.xrefPick && <XrefDialog onClose={() => useStore.setState({ xrefPick: false })} />}
+      {s.chartEdit && <ChartDialog key={String(s.chartEdit.pos)} edit={s.chartEdit} onClose={() => useStore.setState({ chartEdit: null })} />}
       {s.mathEdit && <MathDialog key={String(s.mathEdit.pos)} edit={s.mathEdit} onClose={() => useStore.setState({ mathEdit: null })} />}
       {s.fontsOpen && <FontsDialog onClose={() => useStore.setState({ fontsOpen: false })} />}
       {s.templatesOpen && <TemplatesDialog onClose={() => useStore.setState({ templatesOpen: false })} />}

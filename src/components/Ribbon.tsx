@@ -199,6 +199,7 @@ export function Ribbon({ editor }: { editor: TEditor | null }) {
                     </div>
                   )}
                 </Pop>
+                <B id="chart" editor={e} />
                 <B id="diagram" editor={e} />
                 <B id="math" editor={e} />
               </G>
