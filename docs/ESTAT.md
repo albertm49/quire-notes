@@ -1,7 +1,7 @@
 # Quire Notes · On som (actualitzat el 14/12/2026)
 
 ## 14/12/2026: v0.1.1 i editor de PDF
-- **v0.1.1** (amb els gràfics), publicada com a versió normal, no de prova, perquè l'actualitzador la vegi. L'esborrany de la v0.1.0 es va esborrar a GitHub (l'etiqueta encara hi és). **Ull:** el `gh` d'aquest Mac té dos comptes i ara l'actiu és un altre (`sofaevents-admin`). Per pujar a `albertm49/quire-notes` cal fer servir el compte `albertm49` (`gh auth token -u albertm49`) o canviar-lo amb `gh auth switch`.
+- **v0.1.1** (amb els gràfics), publicada com a versió normal, no de prova, perquè l'actualitzador la vegi. L'esborrany de la v0.1.0 **no** es va esborrar: no es veia perquè el compte actiu del `gh` no era el propietari, i els esborranys només els veu qui té permís. Encara hi és, com a esborrany de prova. **Ull:** el `gh` d'aquest Mac té dos comptes i ara l'actiu és un altre (`sofaevents-admin`). Per pujar a `albertm49/quire-notes` cal fer servir el compte `albertm49` (`gh auth token -u albertm49`) o canviar-lo amb `gh auth switch`.
 - **Editor de PDF** (`PdfView.tsx`, `src/lib/pdfMarks.ts`):
   - **Eines:** selecciona (subratllat de 4 colors, línia a sota, ratllat, copia la cita), escriu text al full (clic; doble clic per editar; arrossegar per moure; nansa per l'amplada; color i mida), dibuixa a mà (traç simplificat) i firma (`SignatureDialog`; la imatge es desa a `adjunts/` de les notes; arrossegar i canviar la mida mantenint la proporció). Suprimir esborra l'anotació triada; Esc torna a seleccionar.
   - Tot es desa a «Notes de X.md» (`highlights`, amb `style` `under`/`strike`, i `marks`), amb coordenades 0–1 de la pàgina.
