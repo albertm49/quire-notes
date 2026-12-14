@@ -1,6 +1,6 @@
 [package]
 name = "inkfold"
-version = "0.1.1"
+version = "0.1.2"
 description = "Inkfold: processador de text i espai de coneixement local"
 authors = ["Inkfold"]
 edition = "2024"
