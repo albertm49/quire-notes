@@ -162,5 +162,17 @@
  "Per seguretat, Quire Notes només obre o desa fitxers de fora de la biblioteca que hagis triat tu. Torna-ho a triar.": {
   "es": "Por seguridad, Quire Notes solo abre o guarda archivos de fuera de la biblioteca que hayas elegido tú. Vuelve a elegirlo.",
   "en": "For safety, Quire Notes only opens or saves files outside the library that you picked yourself. Please pick it again."
+ },
+ "Tria un PDF": {
+  "es": "Elige un PDF",
+  "en": "Choose a PDF"
+ },
+ "Les dades del PDF no són vàlides": {
+  "es": "Los datos del PDF no son válidos",
+  "en": "The PDF data is not valid"
+ },
+ "El PDF és massa gran (més de 240 MB).": {
+  "es": "El PDF es demasiado grande (más de 240 MB).",
+  "en": "The PDF is too large (over 240 MB)."
  }
 }

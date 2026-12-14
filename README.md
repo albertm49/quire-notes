@@ -53,6 +53,7 @@ There is no account and no server: your work is a folder of `.md` files that sta
 - **Version history and comments** for every document, and a Word review round trip: comments and tracked changes from a reviewer's .docx come in, can be accepted or rejected, and go back to Word.
 - **Figures, tables and diagrams.** Numbered captions with cross-references that renumber themselves, lists of figures and tables, and diagrams written as text (flowcharts, UML, ER, Gantt) with Mermaid.
 - **Charts from data.** Bar, horizontal bar, line, pie and donut charts. Type the numbers in a grid, paste a table from Excel or Google Sheets, or turn a table already in the document into a chart. They print as vector graphics and go to Word as images.
+- **PDF editing.** Open any PDF, then highlight, underline or strike out text, type on the page, draw freehand and sign. Save an annotated copy, which leaves the original untouched, or turn the PDF into an editable document.
 - **Journal and tags.** A daily note per day with a month calendar (⌘⇧D opens today's), checkable task lists, and a tags panel that collects `tags:` and inline `#tags` across the library, with rename and remove everywhere at once.
 - **Google Drive.** Sync a library folder, and open your own or shared Drive files (with your own Google credentials).
 - **Fonts.** 23 built-in fonts that work offline (including metric equivalents of Times New Roman, Arial, Calibri and Cambria, so Word documents keep their page count), plus any Google Fonts family, downloaded once into the library.

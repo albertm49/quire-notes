@@ -75,12 +75,17 @@ export const api = {
     invoke<string | null>("pick_file", {
       title: t("Obre un document"),
       filters: [
-        { name: t("Documents (Markdown, Word, PowerPoint, text)"), extensions: ["md", "markdown", "docx", "pptx", "txt"] },
+        { name: t("Documents (Markdown, Word, PowerPoint, PDF, text)"), extensions: ["md", "markdown", "docx", "pptx", "pdf", "txt"] },
         { name: "Markdown", extensions: ["md", "markdown"] },
         { name: "Word", extensions: ["docx"] },
         { name: "PowerPoint", extensions: ["pptx"] },
+        { name: "PDF", extensions: ["pdf"] },
       ],
     }),
+  /** Desa un PDF (base64) a la biblioteca sense trepitjar-ne cap; torna la ruta relativa. */
+  savePdf: (folder: string, name: string, data: string) => invoke<string>("save_pdf", { folder, name, data }),
+  /** Copia a la biblioteca un PDF de fora (triat al diàleg). */
+  importPdf: (src: string, folder: string) => invoke<string>("import_pdf", { src, folder }),
   readExternalText: (path: string) => invoke<string>("read_external_text", { path }),
   printPage: () => invoke<void>("print_page"),
   pickScreenColor: () => invoke<string | null>("pick_screen_color"),

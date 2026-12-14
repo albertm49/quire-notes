@@ -310,6 +310,21 @@ export const useStore = create<S>((set, get) => ({
     const inside = norm.startsWith(root.replace(/\\/g, "/") + "/") ? norm.slice(root.length + 1) : null;
     const isWord = /\.docx$/i.test(abs);
     const isPpt = /\.pptx$/i.test(abs);
+    if (/\.pdf$/i.test(abs)) {
+      // Un PDF: s'obre al lector (si és de fora, primer se'n fa una còpia a la biblioteca).
+      if (inside && !inside.split("/").some((seg) => seg.startsWith("."))) return get().openPdf(inside);
+      try {
+        const folder = get().selFolder;
+        const rel = await api.importPdf(abs, folder);
+        await get().refreshTree();
+        get().openPdf(rel);
+        const file = rel.split("/").pop() ?? "";
+        get().showToast(folder ? t("«{file}» copiat a {folder} de la biblioteca. L'original no s'ha tocat.", { file, folder }) : t("«{file}» copiat a l'arrel de la biblioteca. L'original no s'ha tocat.", { file }));
+      } catch (e) {
+        get().fail(e);
+      }
+      return;
+    }
     if (inside && !inside.split("/").some((seg) => seg.startsWith("."))) {
       // Ja és dins de la biblioteca: s'obre (o es converteix, si és de Word o de PowerPoint).
       if (isWord) return get().importDocx({ path: inside });

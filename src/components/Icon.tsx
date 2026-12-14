@@ -70,6 +70,7 @@ const P: Record<string, string> = {
   signature: '<path d="M3.5 16c2.5-.2 3.6-6.5 5.6-6.5 1.8 0 .4 6 2.2 6 1.3 0 1.8-2.8 3.2-2.8 1 0 1 1.8 2 1.8.8 0 1.6-.8 2.5-1.5"/><path d="M3.5 19.5h17"/>',
   replace: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4.5v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 19.5v-4h4"/>',
   alt: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7.5 14.5 9.5 9l2 5.5M8.2 12.8h2.6M14 9v5.5h2.8"/>',
+  cursor: '<path d="M6 3.5 18.5 12l-5.6 1.3 3.3 6.2-2.3 1.2-3.3-6.2L6 18.5z"/>',
   pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   toc: '<path d="M4 6h9M4 11h7M4 16h8"/><path d="M15.5 6h.5M14 11h2M15 16h1" stroke-dasharray="1 1.6"/><path d="M19 6h1M19 11h1M19 16h1"/>',
   columns: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15M6.5 8.5h3M6.5 11.5h3M14.5 8.5h3M14.5 11.5h3M14.5 14.5h2"/>',

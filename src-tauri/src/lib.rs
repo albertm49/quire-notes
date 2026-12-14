@@ -81,6 +81,25 @@ fn vault_root(st: &State<AppState>) -> CmdResult<std::path::PathBuf> {
 fn paper_pdf(st: State<'_, AppState>, url: String, folder: String, name: String) -> CmdResult<String> {
     papers::download_pdf(&vault_root(&st)?, &url, &folder, &name)
 }
+/// Desa un PDF (en base64) a la biblioteca: la còpia amb anotacions i firmes.
+#[tauri::command(async)]
+fn save_pdf(st: State<'_, AppState>, folder: String, name: String, data: String) -> CmdResult<String> {
+    use base64::Engine;
+    let bytes = base64::engine::general_purpose::STANDARD.decode(data.trim()).map_err(|_| "Les dades del PDF no són vàlides".to_string())?;
+    papers::save_pdf(&vault_root(&st)?, &folder, &name, &bytes)
+}
+/// Copia a la biblioteca un PDF de fora triat al diàleg d'obrir (l'original no es toca).
+#[tauri::command(async)]
+fn import_pdf(app: AppHandle, st: State<'_, AppState>, src: String, folder: String) -> CmdResult<String> {
+    dialogs::require(&app, &src)?;
+    let p = PathBuf::from(&src);
+    if !p.is_absolute() || !src.to_lowercase().ends_with(".pdf") || !p.is_file() {
+        return Err("Tria un PDF".into());
+    }
+    let bytes = std::fs::read(&p).map_err(|e| e.to_string())?;
+    let stem = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "PDF".into());
+    papers::save_pdf(&vault_root(&st)?, &folder, &stem, &bytes)
+}
 /// Baixa una família de Google Fonts a la biblioteca oberta.
 #[tauri::command(async)]
 fn gfont_install(st: State<'_, AppState>, family: String) -> CmdResult<()> {
@@ -444,6 +463,8 @@ pub fn run() {
         .manage(drive::DriveState(std::sync::Mutex::new(None)))
         .manage(dialogs::Approved::default())
         .invoke_handler(tauri::generate_handler![
+            save_pdf,
+            import_pdf,
             last_vault,
             open_vault,
             make_library_dir,

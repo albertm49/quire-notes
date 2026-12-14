@@ -1205,6 +1205,43 @@ body > .print-root.slides-print .pg .slide-scale { position: absolute; inset: 0;
 .pdf-hl { position: absolute; pointer-events: auto; cursor: pointer; opacity: .75; border-radius: 2px; }
 .pdf-page .textLayer { z-index: 1; }
 .pdf-hls { z-index: 2; }
+/* Editor de PDF: eines, anotacions */
+.pdf-edit { gap: 2px; padding-left: 10px; margin-left: 4px; border-left: 1px solid var(--line); }
+.pdf-edit .ic { width: 16px; height: 16px; }
+.pdf-inks { display: inline-flex; gap: 4px; margin: 0 6px; }
+.pdf-ink-sw { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.pdf-ink-sw.on { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 3.5px var(--accent); }
+.pdf-size { height: 26px; font: inherit; font-size: 12px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--sheet); color: var(--ink-2); padding: 0 4px; }
+.pdf-menu-wrap { position: relative; display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; }
+.pdf-menu { position: absolute; right: 0; top: calc(100% + 6px); width: 320px; }
+.pdf-hl.under, .pdf-hl.strike { opacity: 1; background: none; }
+.pdf-hl.under::after, .pdf-hl.strike::after { content: ""; position: absolute; left: 0; right: 0; height: max(1.5px, 7%); background: currentColor; }
+.pdf-hl.under::after { bottom: 2%; }
+.pdf-hl.strike::after { top: 52%; }
+.pdf-marks { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.pdf-marks.active { pointer-events: auto; }
+.pdf-page.tool-draw .pdf-marks { cursor: crosshair; touch-action: none; }
+.pdf-page.tool-text .pdf-marks { cursor: text; }
+.pdf-page.tool-draw .textLayer, .pdf-page.tool-text .textLayer { pointer-events: none; }
+.pdf-ink { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.pdf-ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: stroke; }
+.pdf-page:not(.tool-select) .pdf-ink path { pointer-events: none; }
+.pdf-ink path.sel { filter: drop-shadow(0 0 2px rgba(71,112,95,.9)); }
+.pdf-text { position: absolute; pointer-events: auto; font-family: Helvetica, Arial, "Arimo", sans-serif; cursor: move; border-radius: 2px; }
+.pdf-text-v { white-space: pre-wrap; overflow-wrap: break-word; min-height: 1.25em; }
+.pdf-text.sel, .pdf-text:hover { outline: 1px dashed rgba(71,112,95,.8); outline-offset: 2px; }
+.pdf-text textarea { display: block; width: 100%; resize: none; overflow: hidden; border: 0; padding: 0; margin: 0; background: rgba(255,255,255,.7); color: inherit; font: inherit; line-height: inherit; outline: 1.5px solid #47705F; outline-offset: 2px; border-radius: 2px; cursor: text; }
+.pdf-sign { position: absolute; pointer-events: auto; cursor: move; }
+.pdf-sign img { width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
+.pdf-sign.sel, .pdf-sign:hover { outline: 1px dashed rgba(71,112,95,.8); outline-offset: 2px; }
+.pdf-grip { position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; border-radius: 3px; background: #fff; border: 1.5px solid #47705F; cursor: nwse-resize; display: none; }
+.pdf-text .pdf-grip { bottom: auto; top: calc(50% - 6px); cursor: ew-resize; }
+.pdf-sign.sel .pdf-grip, .pdf-text.sel .pdf-grip { display: block; }
+.pdf-cp.pdf-u { text-decoration: underline; font-weight: 600; }
+.pdf-cp.pdf-s { text-decoration: line-through; font-weight: 600; }
+.pdf-note.under .pdf-note-t { text-decoration: underline; }
+.pdf-note.strike .pdf-note-t { text-decoration: line-through; }
+.pdf-note.mark .pdf-note-t { font-family: var(--f-ui); font-size: 12.5px; color: var(--ink-2); }
 .pdf-pno { position: absolute; right: -28px; bottom: 0; font-size: 11px; color: var(--ink-3); }
 .pdf-wait, .pdf-err { margin-top: 40px; color: var(--ink-3); font-size: 13px; }
 .pdf-err { color: var(--del-ink); }

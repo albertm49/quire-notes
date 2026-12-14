@@ -87,6 +87,22 @@ pub fn download_pdf(root: &Path, url: &str, folder: &str, name: &str) -> Result<
     Ok(crate::vault::rel_of(root, &path))
 }
 
+/// Desa un PDF nou a `<biblioteca>/<folder>/<name>.pdf` sense trepitjar-ne cap (la còpia amb anotacions, o un PDF
+/// de fora que s'afegeix a la biblioteca). Només si de debò és un PDF. Torna la ruta relativa.
+pub fn save_pdf(root: &Path, folder: &str, name: &str, bytes: &[u8]) -> Result<String, String> {
+    if bytes.len() as u64 > MAX_PDF * 4 {
+        return Err("El PDF és massa gran (més de 240 MB).".into());
+    }
+    if !bytes.starts_with(b"%PDF") {
+        return Err("pdf:notpdf".into());
+    }
+    let dir = crate::vault::resolve(root, folder).map_err(|e| e.to_string())?;
+    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let path = crate::vault::unique(&dir, &crate::vault::safe_name(name), ".pdf");
+    fs::write(&path, bytes).map_err(|e| e.to_string())?;
+    Ok(crate::vault::rel_of(root, &path))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -106,6 +122,16 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("qn-pap-{}", std::process::id()));
         assert!(download_pdf(&dir, "file:///etc/passwd", "Articles", "x").is_err());
         assert!(download_pdf(&dir, "https://example.com/a.pdf", "../fora", "x").is_err());
+        let _ = fs::remove_dir_all(dir);
+    }
+    #[test]
+    fn desa_pdfs_sense_trepitjar() {
+        let dir = std::env::temp_dir().join(format!("qn-save-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        assert_eq!(save_pdf(&dir, "Articles", "A: b", b"%PDF-1.7 x").unwrap(), "Articles/A- b.pdf");
+        assert_eq!(save_pdf(&dir, "Articles", "A: b", b"%PDF-1.7 y").unwrap(), "Articles/A- b 2.pdf");
+        assert!(save_pdf(&dir, "Articles", "x", b"<html>").is_err());
+        assert!(save_pdf(&dir, "../fora", "x", b"%PDF").is_err());
         let _ = fs::remove_dir_all(dir);
     }
     /// Fa servir la xarxa: `cargo test cerca_de_debo -- --ignored`.

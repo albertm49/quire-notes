@@ -1,4 +1,20 @@
-# Quire Notes · On som (actualitzat el 10/12/2026)
+# Quire Notes · On som (actualitzat el 14/12/2026)
+
+## 14/12/2026: v0.1.1 i editor de PDF
+- **v0.1.1** (amb els gràfics), publicada com a versió normal, no de prova, perquè l'actualitzador la vegi. L'esborrany de la v0.1.0 es va esborrar a GitHub (l'etiqueta encara hi és). **Ull:** el `gh` d'aquest Mac té dos comptes i ara l'actiu és un altre (`sofaevents-admin`). Per pujar a `albertm49/quire-notes` cal fer servir el compte `albertm49` (`gh auth token -u albertm49`) o canviar-lo amb `gh auth switch`.
+- **Editor de PDF** (`PdfView.tsx`, `src/lib/pdfMarks.ts`):
+  - **Eines:** selecciona (subratllat de 4 colors, línia a sota, ratllat, copia la cita), escriu text al full (clic; doble clic per editar; arrossegar per moure; nansa per l'amplada; color i mida), dibuixa a mà (traç simplificat) i firma (`SignatureDialog`; la imatge es desa a `adjunts/` de les notes; arrossegar i canviar la mida mantenint la proporció). Suprimir esborra l'anotació triada; Esc torna a seleccionar.
+  - Tot es desa a «Notes de X.md» (`highlights`, amb `style` `under`/`strike`, i `marks`), amb coordenades 0–1 de la pàgina.
+  - **«Desa una còpia»** fa servir pdf-lib (MIT, carregat només quan cal) per escriure les anotacions dins d'un PDF nou, «X (anotat).pdf», al costat (`save_pdf` a Rust; l'original no es toca). També hi ha «Exporta el PDF anotat…». Text en Helvetica estàndard: els caràcters fora de WinAnsi surten com a «?». Té en compte les pàgines girades.
+- **Obrir PDF de fora:** «Obre un document…» accepta .pdf; Rust (`import_pdf`) en fa una còpia a la carpeta triada i s'obre al lector.
+- **PDF → .md** («Edita com a document», `src/lib/pdfToMd.ts`):
+  - Llegeix el text amb pdf.js en l'ordre del PDF, de manera que les columnes surten l'una darrere l'altra.
+  - Títols per la mida de la lletra, per línies curtes en negreta o per número d'apartat («3.1 …»). Paràgrafs, llistes, negretes i cursives: el nom de la tipografia surt de `fontExtraProperties: true`, que és necessari.
+  - Ajunta les paraules partides i treu les capçaleres i els peus repetits, els números de pàgina i els números de línia del marge.
+  - No converteix les imatges ni les taules. Un PDF escanejat avisa que no té text.
+  - Provat amb un article de debò (manuscrit de 34 pàgines): els apartats surten bé.
+- **Pendent:** provar-ho a l'app real (sobretot firmar i desar la còpia); text amb una tipografia incrustada per tenir tot Unicode; un reconeixement de text (OCR) per als PDF escanejats.
+
 
 ## 10/12/2026: gràfics a partir de dades
 - **Gràfics** (`src/lib/chart.ts`, `src/components/ChartDialog.tsx`): barres, barres horitzontals, línies, sectors i anell. Al fitxer és un bloc ` ```chart ` amb `type:`, `title:`, `x:`, `y:` i una taula (tabuladors, `;` o `,`; la primera columna són les categories i cada columna següent és una sèrie). Accepta «3,5», «1.234,5» i «40 %». Una capçalera d'anys («Mes, 2025, 2026») es reconeix com a capçalera.
