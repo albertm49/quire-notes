@@ -9,7 +9,8 @@ import { useStore, type InspectorTab } from "../store";
 import { Icon } from "./Icon";
 import { activeBlock, itemById } from "./InsertMenu";
 import { SelectionColors } from "./TextColor";
-import { PageSettings } from "./PagePanel";
+import { ColorField, PageSettings, useRecentColors } from "./PagePanel";
+import { TEXT_COLORS } from "../editor/color";
 import { VersionsTab, type VersionsCtx } from "./VersionsPanel";
 import { CommentsTab } from "./CommentsTab";
 import { AiTab } from "./AiTab";
@@ -63,6 +64,34 @@ function hasHeaderRow(e: TEditor) {
     if (n.type.name === "table") return n.firstChild?.firstChild?.type.name === "tableHeader";
   }
   return false;
+}
+
+/** Amb el cursor al títol del document: el color del títol (el títol no és text amb format). */
+function TitleColor({ cfg, onPage }: { cfg: PageCfg; onPage: (c: PageCfg) => void }) {
+  const [recent, addRecent] = useRecentColors();
+  const setView = useStore((s) => s.setView);
+  // El color del títol (com el dels altres títols) es veu a la vista de pàgina, al PDF i al Word.
+  const pick = (c: string) => {
+    onPage({ ...cfg, tcolor: c });
+    setView("page");
+  };
+  return (
+    <div className="pset">
+      <h3 className="psec">{t("Títol del document")}</h3>
+      <div className="pgroup">
+        <div className="cp-head">
+          <span className="plabel">{t("Color del títol")}</span>
+          {cfg.tcolor && (
+            <button type="button" className="linkbtn" onClick={() => onPage({ ...cfg, tcolor: "" })}>
+              {t("Com els altres títols")}
+            </button>
+          )}
+        </div>
+        <ColorField label={t("Color del títol")} value={cfg.tcolor || cfg.hcolor} swatches={TEXT_COLORS} recent={recent} onPick={pick} onRecent={addRecent} />
+        <span className="hint">{t("Es veu a la vista de pàgina, al PDF i al Word. Per canviar el color del text, posa el cursor al text.")}</span>
+      </div>
+    </div>
+  );
 }
 
 function FormatTab({ editor }: { editor: TEditor }) {
@@ -228,9 +257,11 @@ export function Inspector({
   title,
   front,
   onFront,
+  titleActive = false,
 }: {
   editor: TEditor | null;
   cfg: PageCfg;
+  titleActive?: boolean;
   onPage: (c: PageCfg) => void;
   versions: VersionsCtx;
   title: string;
@@ -271,7 +302,8 @@ export function Inspector({
       </div>
       <div className="ctx-body" role="tabpanel" aria-label={TABS.find(([id]) => id === tab)?.[2]}>
         <h2 className="ctx-h">{TABS.find(([id]) => id === tab)?.[2]}</h2>
-        {tab === "format" && editor && <FormatTab editor={editor} />}
+        {tab === "format" && titleActive && <TitleColor cfg={cfg} onPage={onPage} />}
+        {tab === "format" && editor && !titleActive && <FormatTab editor={editor} />}
         {tab === "page" && <PageSettings cfg={cfg} onChange={onPage} />}
         {tab === "versions" && <VersionsTab ctx={versions} />}
         {tab === "comments" && editor && <CommentsTab editor={editor} />}

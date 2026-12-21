@@ -601,7 +601,7 @@ export async function buildDocx(input: DocxInput): Promise<string> {
         heading1: heading(1.75, 0.6, 0.35),
         heading2: heading(1.42, 0.85, 0.3),
         heading3: heading(1.14, 0.65, 0.25),
-        title: { run: { font: hfont, size: Math.round(size * 2.1), bold: true, color: hex(cfg.hcolor) }, paragraph: { spacing: { after: Math.round(cfg.pt * 0.9 * 20) } } },
+        title: { run: { font: hfont, size: Math.round(size * 2.1), bold: true, color: hex(cfg.tcolor || cfg.hcolor) }, paragraph: { spacing: { after: Math.round(cfg.pt * 0.9 * 20) } } },
       },
       paragraphStyles: [
         { id: "InkfoldBlockTitle", name: t("Títol de bloc"), basedOn: "Normal", next: "Normal", run: { font: hfont, size: Math.round(size * 1.25), bold: true, color: hex(cfg.hcolor) }, paragraph: { spacing: { after: Math.round(cfg.pt * 0.5 * 20) }, keepNext: true } },

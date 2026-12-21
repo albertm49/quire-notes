@@ -861,6 +861,14 @@ export function Editor() {
   linkOptsRef.current = linkOpts;
 
   // Corrector mentre escrius: s'activa a la pestanya Format; un clic a una paraula subratllada en mostra les propostes.
+  // El cursor és (o era, abans d'anar al panell) al títol: la pestanya Format en mostra el color.
+  const [titleActive, setTitleActive] = useState(false);
+  useEffect(() => {
+    if (!editor) return;
+    const off = () => setTitleActive(false);
+    editor.on("focus", off);
+    return () => void editor.off("focus", off);
+  }, [editor]);
   const spell = useStore((s) => s.spell);
   const [spellPop, setSpellPop] = useState<{ hit: SpellHit; x: number; y: number } | null>(null);
   useEffect(() => {
@@ -1552,6 +1560,7 @@ export function Editor() {
     <textarea
       ref={titleRef}
       className={paged ? "ptitle" : "doc-title"}
+      onFocus={() => setTitleActive(true)}
       aria-label={t("Títol del document")}
       rows={1}
       value={front.title ?? ""}
@@ -1804,6 +1813,7 @@ export function Editor() {
           onFront={setF}
           title={(front.title || "").trim() || t("Sense títol")}
           cfg={cfg}
+          titleActive={titleActive}
           onPage={(c) => setF({ page: c })}
           versions={{
             path: loaded,

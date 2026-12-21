@@ -376,6 +376,15 @@ export function PageSettings({ cfg, onChange }: { cfg: PageCfg; onChange: (c: Pa
           <span className="plabel">{t("Títols")}</span>
           <FontPicker value={cfg.hfont} label={t("Tipografia dels títols")} onChange={(hfont) => set({ hfont })} />
           <ColorField label={t("Color dels títols")} value={cfg.hcolor} swatches={HEAD_SWATCHES} recent={recent} onPick={(c) => set({ hcolor: c })} onRecent={addRecent} />
+          <div className="cp-head">
+            <span className="plabel">{t("Color del títol del document")}</span>
+            {cfg.tcolor && (
+              <button type="button" className="linkbtn" onClick={() => set({ tcolor: "" })}>
+                {t("Com els altres títols")}
+              </button>
+            )}
+          </div>
+          <ColorField label={t("Color del títol del document")} value={cfg.tcolor || cfg.hcolor} swatches={HEAD_SWATCHES} recent={recent} onPick={(c) => set({ tcolor: c })} onRecent={addRecent} />
           <label className="chk">
             <input type="checkbox" checked={cfg.hnum} onChange={(e) => set({ hnum: e.target.checked })} /> {t("Numera els títols (1, 1.1…)")}
           </label>

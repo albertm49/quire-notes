@@ -33,6 +33,8 @@ export type PageCfg = {
   color: string;
   hfont: string;
   hcolor: string;
+  /** Color del títol del document; buit = el dels títols. */
+  tcolor: string;
   hnum: boolean;
   /** Fons de la fila de capçalera de les taules (el text hi agafa el color que es llegeix millor). */
   thbg: string;
@@ -46,7 +48,7 @@ export type PageCfg = {
   showTitle: boolean;
 };
 
-const BASE = { size: "A4" as SizeName, orient: "v" as const, firstNoHeader: true, color: "#2c2721", thbg: "#f4efe6", guides: false, cite: "apa" as const, cols: 1, cgap: 6, showTitle: true };
+const BASE = { size: "A4" as SizeName, orient: "v" as const, firstNoHeader: true, tcolor: "", color: "#2c2721", thbg: "#f4efe6", guides: false, cite: "apa" as const, cols: 1, cgap: 6, showTitle: true };
 
 export const TEMPLATES: Record<string, Omit<PageCfg, "tpl">> = {
   Informe: { ...BASE, font: "Literata", pt: 11, lh: 1.5, hfont: "Instrument Sans", hcolor: "#47705f", header: "{títol}", footer: "Pàgina {pàgina} de {total}", m: { t: 25, b: 22, l: 25, r: 25 }, hnum: true },
@@ -118,6 +120,7 @@ export function readPage(raw: unknown): PageCfg {
     color: normHex(r.color) ?? base.color,
     hfont: FONTS[str(r.hfont, "")] || isFontName(r.hfont) ? (r.hfont as string) : base.hfont,
     hcolor: normHex(r.hcolor) ?? base.hcolor,
+    tcolor: normHex(r.tcolor) ?? base.tcolor,
     hnum: bool(r.hnum, base.hnum),
     thbg: normHex(r.thbg) ?? base.thbg,
     cite: r.cite === "num" || r.cite === "apa" || r.cite === "chicago" || r.cite === "vancouver" ? r.cite : base.cite,

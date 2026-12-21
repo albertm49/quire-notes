@@ -23,6 +23,8 @@ describe("Colors en hexadecimal", () => {
 describe("Estils de pàgina al frontmatter", () => {
   it("sense `page:` fa servir els valors per defecte", () => {
     expect(readPage(undefined)).toEqual(DEFAULT_PAGE);
+    expect(readPage({ tcolor: "#78363E" }).tcolor).toBe("#78363e");
+    expect(readPage({ tcolor: "vermell" }).tcolor).toBe("");
   });
   it("aplica la plantilla i respecta els valors propis", () => {
     const p = readPage({ tpl: "Informe", color: "#1F2A37", m: { t: 40 } });

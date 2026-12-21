@@ -11,7 +11,7 @@ export const PAGE_CSS = `
 .pflow .pm > * { margin: 0 !important; padding-bottom: .7em; display: flow-root; }
 .pflow .pm > p:empty, .pflow .pm > p:has(> br.ProseMirror-trailingBreak:only-child) { min-height: calc(1em * var(--plh)); }
 .pflow .ptitle-box { padding-bottom: .9em; }
-.pflow .ptitle, .pflow textarea.ptitle { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; outline: none; resize: none; overflow: hidden; font-family: var(--phfont); font-size: 2.1em; line-height: 1.18; font-weight: 600; letter-spacing: -.01em; color: var(--phcolor); text-wrap: balance; }
+.pflow .ptitle, .pflow textarea.ptitle { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; outline: none; resize: none; overflow: hidden; font-family: var(--phfont); font-size: 2.1em; line-height: 1.18; font-weight: 600; letter-spacing: -.01em; color: var(--ptcolor, var(--phcolor)); text-wrap: balance; }
 .pflow textarea.ptitle::placeholder { color: #B3A794; }
 .pflow .pm > h1, .pflow .pm > h2, .pflow .pm > h3 { font-family: var(--phfont); color: var(--phcolor); font-weight: 600; text-wrap: balance; }
 .pflow .pm > h1 { font-size: 1.75em; line-height: 1.2; padding-top: .6em; padding-bottom: .35em; }

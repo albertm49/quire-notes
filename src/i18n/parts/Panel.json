@@ -1458,5 +1458,9 @@
  "Rebutja": {
   "es": "Rechaza",
   "en": "Reject"
- }
+ },
+ "Color del títol": {"es": "Color del título", "en": "Title colour"},
+ "Com els altres títols": {"es": "Como los demás títulos", "en": "Same as other headings"},
+ "Es veu a la vista de pàgina, al PDF i al Word. Per canviar el color del text, posa el cursor al text.": {"es": "Se ve en la vista de página, en el PDF y en Word. Para cambiar el color del texto, pon el cursor en el texto.", "en": "Shows in page view, in the PDF and in Word. To change the text colour, put the cursor in the text."},
+ "Color del títol del document": {"es": "Color del título del documento", "en": "Document title colour"}
 }

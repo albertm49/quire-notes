@@ -36,6 +36,13 @@ describe("Importar Word", () => {
     expect(r.markdown).toContain("[enllaç](https://softcatala.org) amb nota[^1]");
     expect(r.markdown).not.toContain("](#sec-");
   });
+  it("el títol amb un salt de línia i amb color", () => {
+    const r = htmlToMarkdown('<h1 class="doc-title"><span class="ink-c-78363e">Avisos de montaje con IA<br />De Almacén a Producción</span></h1><p>Text</p>');
+    expect(r.title).toBe("Avisos de montaje con IA De Almacén a Producción");
+    expect(r.titleColor).toBe("#78363e");
+    expect(htmlToMarkdown('<h1 class="doc-title"><span class="ink-c-78363e">Mig</span> títol</h1>').titleColor).toBeUndefined();
+  });
+
   it("notes al peu de mammoth i títol del document", () => {
     const html = `<h1 class="doc-title">El títol</h1><p>Text<sup><a href="#footnote-1" id="footnote-ref-1">[1]</a></sup> i més[2].</p><ol><li id="footnote-1"><p>La nota. <a href="#footnote-ref-1">↑</a></p></li></ol>`;
     const r = htmlToMarkdown(html);

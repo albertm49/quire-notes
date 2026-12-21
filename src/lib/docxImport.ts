@@ -21,6 +21,8 @@ export type DocxPage = {
   firstNoHeader?: boolean;
   /** Color dels títols (el de l'estil «Títol 1» de Word). */
   hcolor?: string;
+  /** Color del títol del document, si al Word tot el títol en tenia un. */
+  tcolor?: string;
   /** Fons de la fila de capçalera de les taules (el més habitual al document). */
   thbg?: string;
 };
@@ -140,7 +142,7 @@ export async function readLayout(buf: ArrayBuffer): Promise<ParaLayout[]> {
   }
 }
 
-export function htmlToMarkdown(html: string, layout: ParaLayout[] = []): { markdown: string; title: string | null } {
+export function htmlToMarkdown(html: string, layout: ParaLayout[] = []): { markdown: string; title: string | null; titleColor?: string } {
   const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
   const body = doc.body;
 
@@ -180,13 +182,20 @@ export function htmlToMarkdown(html: string, layout: ParaLayout[] = []): { markd
 
   // El títol del document (estil «Títol» de Word) va al títol de Quire Notes, no dins del text.
   let title: string | null = null;
+  let titleColor: string | undefined;
   const t = body.querySelector("h1.doc-title");
   // Alguns documents (sobretot els de Google Docs) fan servir l'estil «Títol» per a «Índex»: això no és el títol,
   // es queda al text com un títol normal (i el document es diu com el fitxer).
   const tocWord = /^(índex|index|índice|sumari|sumario|contents|table of contents|taula de continguts|tabla de contenidos)$/i;
   if (t && tocWord.test(t.textContent?.trim() ?? "")) t.classList.remove("doc-title");
   else if (t) {
-    title = t.textContent?.trim() || null;
+    // Un salt de línia dins del títol de Word («…con IA⏎De Almacén…») és un espai, no res.
+    t.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+    title = t.textContent?.replace(/\s+/g, " ").trim() || null;
+    // Si tot el títol té un mateix color, es conserva com a color del títol.
+    const cs = new Set([...t.querySelectorAll("span[class^='ink-c-']")].map((s) => s.className.split(" ")[0].slice(6)));
+    const colored = [...t.querySelectorAll("span[class^='ink-c-']")].map((s) => s.textContent ?? "").join("").replace(/\s+/g, "");
+    if (cs.size === 1 && colored === (title ?? "").replace(/\s+/g, "")) titleColor = "#" + [...cs][0];
     t.remove();
   }
 
@@ -244,7 +253,7 @@ export function htmlToMarkdown(html: string, layout: ParaLayout[] = []): { markd
   // Massa línies buides seguides (paràgrafs buits de Word).
   md = md.replace(/\n{3,}/g, "\n\n").trim();
   if (ids.length) md += "\n\n" + ids.map((id, i) => `[^${i + 1}]: ${notes.get(id) || " "}`).join("\n");
-  return { markdown: md + "\n", title };
+  return { markdown: md + "\n", title, titleColor };
 }
 
 function makeTurndown() {
@@ -601,7 +610,9 @@ export async function docxToMarkdown(buf: ArrayBuffer): Promise<DocxImport> {
   const markdown = revisionsToMarkdown(conv.markdown, revs.comments);
   const title = conv.title ? revisionsToMarkdown(conv.title, new Map()) : conv.title;
   const warnings = result.messages.filter((m) => m.type === "warning").map((m) => m.message);
-  return { markdown, title, images, warnings, page: await readPageSetup(buf) };
+  const page = await readPageSetup(buf);
+  if (page && conv.titleColor) page.tcolor = conv.titleColor;
+  return { markdown, title, images, warnings, page };
 }
 
 /** Posa les rutes reals de les imatges desades (`paths[i]` per a la imatge i+1). */

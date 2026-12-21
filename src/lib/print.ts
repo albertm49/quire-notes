@@ -34,6 +34,7 @@ export function pageVars(cfg: PageCfg): Record<string, string> {
     "--plh": String(cfg.lh),
     "--pcolor": cfg.color,
     "--phcolor": cfg.hcolor,
+    "--ptcolor": cfg.tcolor || cfg.hcolor,
     "--pthbg": cfg.thbg,
     "--pthfg": inkOn(cfg.thbg),
     // Una imatge mai pot ser més alta que l'espai útil del full (si no, no hi cabria enlloc).
