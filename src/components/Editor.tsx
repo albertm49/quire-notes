@@ -864,19 +864,27 @@ export function Editor() {
   const spell = useStore((s) => s.spell);
   const [spellPop, setSpellPop] = useState<{ hit: SpellHit; x: number; y: number } | null>(null);
   useEffect(() => {
-    if (!editor) return;
-    // Amb el corrector propi, el del sistema es desactiva (si no, hi hauria dos subratllats).
-    (editor.view.dom as HTMLElement).spellcheck = !spell.on;
-    let warned = false;
-    setSpellcheck(editor, {
-      on: spell.on,
-      lang: spell.lang,
-      onError: (e) => {
-        if (warned) return;
-        warned = true;
-        showToast(e.message, undefined, undefined, e.kind !== "rate");
-      },
-    });
+    if (!editor || editor.isDestroyed) return;
+    const apply = () => {
+      // Amb el corrector propi, el del sistema es desactiva (si no, hi hauria dos subratllats).
+      (editor.view.dom as HTMLElement).spellcheck = !spell.on;
+      let warned = false;
+      setSpellcheck(editor, {
+        on: spell.on,
+        lang: spell.lang,
+        onError: (e) => {
+          if (warned) return;
+          warned = true;
+          showToast(e.message, undefined, undefined, e.kind !== "rate");
+        },
+      });
+    };
+    // L'editor encara no és a la pàgina (passa amb la biblioteca buida): s'espera que hi sigui.
+    if (editor.isInitialized) apply();
+    else {
+      editor.on("create", apply);
+      return () => void editor.off("create", apply);
+    }
   }, [editor, spell, loaded, showToast]);
   useEffect(() => {
     const h = (e: Event) => setSpellPop((e as CustomEvent<{ hit: SpellHit; x: number; y: number }>).detail);

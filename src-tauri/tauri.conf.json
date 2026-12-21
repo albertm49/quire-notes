@@ -46,8 +46,7 @@
         "frame-src": "'none'",
         "base-uri": "'self'",
         "form-action": "'none'"
-      },
-      "freezePrototype": true
+      }
     }
   },
   "bundle": {
